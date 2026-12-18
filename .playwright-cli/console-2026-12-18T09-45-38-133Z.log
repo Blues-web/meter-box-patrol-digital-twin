@@ -1,0 +1,3 @@
+[     187ms] [LOG] _moduleMap 0 @ http://tech.bjhzwq.com/js/chunk-vendors.fe543e55.js:22
+[     205ms] [LOG] _moduleMap 0 @ http://tech.bjhzwq.com/js/chunk-vendors.fe543e55.js:22
+[     217ms] [LOG] beforeEach {name: index, meta: Object, path: /index, hash: , query: Object} @ http://tech.bjhzwq.com/js/app.76cac1ee.js:0

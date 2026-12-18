@@ -354,6 +354,7 @@ OfflineRuntime.startStandalone(async () => {
   let doorOpen = false;
   let workerTargetX = -2.55;
   let cameraGoal = null;
+  let environmentOrbitStart = 0;
   const cabinetCameraPose = {
     position: new THREE.Vector3(6.8, 4.6, 9.4),
     target: new THREE.Vector3(0, 1.45, 0)
@@ -369,6 +370,7 @@ OfflineRuntime.startStandalone(async () => {
       position: pose.position.clone(),
       target: pose.target.clone()
     };
+    environmentOrbitStart = 0;
   }
 
   function rememberMaterials(root) {
@@ -402,6 +404,7 @@ OfflineRuntime.startStandalone(async () => {
   function highlight(id) {
     activeId = id && deviceGroups[id] ? id : null;
     moveCameraTo(activeId === 'environment' ? environmentCameraPose : cabinetCameraPose);
+    environmentOrbitStart = activeId === 'environment' ? performance.now() + 1400 : 0;
     resetMaterials();
 
     if (activeHelper) {
@@ -471,10 +474,10 @@ OfflineRuntime.startStandalone(async () => {
     animationId = requestAnimationFrame(animate);
     const t = (performance.now() - startTime) / 1000;
 
-    const leftTarget = doorOpen ? -1.92 : 0;
-    const rightTarget = doorOpen ? 1.92 : 0;
-    leftPivot.rotation.y += (leftTarget - leftPivot.rotation.y) * 0.075;
-    rightPivot.rotation.y += (rightTarget - rightPivot.rotation.y) * 0.075;
+    const leftTarget = doorOpen ? -2.28 : 0;
+    const rightTarget = doorOpen ? 2.28 : 0;
+    leftPivot.rotation.y += (leftTarget - leftPivot.rotation.y) * 0.035;
+    rightPivot.rotation.y += (rightTarget - rightPivot.rotation.y) * 0.035;
 
     worker.position.x += (workerTargetX - worker.position.x) * 0.06;
     if (scanLine.visible) {
@@ -492,7 +495,30 @@ OfflineRuntime.startStandalone(async () => {
       });
     }
 
-    if (cameraGoal) {
+    const environmentOrbitDue = activeId === 'environment'
+      && environmentOrbitStart
+      && performance.now() >= environmentOrbitStart;
+
+    if (environmentOrbitDue) {
+      cameraGoal = null;
+      const elapsed = performance.now() - environmentOrbitStart;
+      const orbitDuration = 6500;
+      const orbitT = Math.min(elapsed / orbitDuration, 1);
+      const target = environmentCameraPose.target;
+      const offset = camera.position.clone().sub(target);
+      const radius = Math.max(8, Math.sqrt(offset.x * offset.x + offset.z * offset.z));
+      const baseAngle = Math.atan2(offset.z, offset.x);
+      const angle = baseAngle + orbitT * Math.PI * 2;
+      camera.position.x = target.x + Math.cos(angle) * radius;
+      camera.position.z = target.z + Math.sin(angle) * radius;
+      camera.position.y += (environmentCameraPose.position.y - camera.position.y) * 0.03;
+      controls.target.copy(target);
+      if (orbitT >= 1) {
+        camera.position.copy(environmentCameraPose.position);
+        controls.target.copy(environmentCameraPose.target);
+        environmentOrbitStart = 0;
+      }
+    } else if (cameraGoal) {
       camera.position.lerp(cameraGoal.position, 0.045);
       controls.target.lerp(cameraGoal.target, 0.045);
       if (

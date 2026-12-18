@@ -383,9 +383,7 @@
       }
     }
 
-    highlightDevice(state.activeDevice);
-    renderFieldAction();
-    renderMainAction();
+    renderStage();
     els.deviceDone.textContent = String(Math.min(4 + state.checked.size, 12));
     if (state.checked.size === checkItems.length) {
       addEvent('全部 7 项巡视检查完成，数据完整性校验通过。', 'success');
