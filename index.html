@@ -3,192 +3,309 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>计量箱巡视建档 · 数字孪生演示</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314c893'/%3E%3Cpath d='M17 43V29h8v14zm11 0V18h8v25zm11 0V25h8v18z' fill='white'/%3E%3C/svg%3E">
+  <title>营销现场作业平台 · 郑州作业总览</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23099b7b'/%3E%3Cpath d='M17 43V29h8v14zm11 0V18h8v25zm11 0V25h8v18z' fill='white'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<div class="app">
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </div>
+<div class="platform-shell">
+  <header class="platform-header">
+    <div class="platform-brand">
+      <span class="brand-emblem" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
       <div>
-        <strong>计量箱巡视建档</strong>
-        <small>数字孪生全景演示</small>
+        <strong>营销现场作业平台</strong>
+        <small>MARKETING FIELD OPERATION</small>
       </div>
     </div>
 
+    <nav class="platform-nav" aria-label="平台主导航">
+      <button class="platform-nav-item active" type="button" data-platform-nav="overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>作业总览</span>
+      </button>
+      <button class="platform-nav-item" type="button" data-platform-nav="workbench">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8l1 2h3v15H4V6h3z"/><path d="M8 11h8M8 15h5"/></svg>
+        <span>作业管控</span>
+      </button>
+      <button class="platform-nav-item" type="button" data-platform-nav="team">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.8M17 14c2.6.4 4 2.3 4 6"/></svg>
+        <span>人员队伍</span>
+      </button>
+      <button class="platform-nav-item" type="button" data-platform-nav="hazard">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 19h18.4z"/><path d="M12 9v5M12 17h.01"/></svg>
+        <span>隐患管理</span>
+      </button>
+      <button class="platform-nav-item" type="button" data-platform-nav="device">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 9-12h-6z"/></svg>
+        <span>设备维护</span>
+      </button>
+      <button class="platform-nav-item" type="button" data-platform-nav="analysis">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>数据分析</span>
+      </button>
+    </nav>
 
-    <div class="top-actions">
-      <span class="connection"><i></i> 服务正常</span>
-      <button class="icon-btn" id="soundBtn" title="提示音">⌁</button>
-      <div class="avatar">巡</div>
+    <div class="platform-actions">
+      <span class="header-status"><i></i> 服务正常</span>
+      <button class="header-icon-btn" id="headerSearchBtn" type="button" title="快速检索" aria-label="快速检索">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+      <button class="header-icon-btn" id="soundBtn" type="button" title="提示音" aria-label="提示音" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10v4h3l4 3V7l-4 3z"/><path d="M16 9c1.5 1.5 1.5 4.5 0 6"/></svg>
+      </button>
+      <div class="user-chip">
+        <span class="avatar">张</span>
+        <span><b>张杨</b><small>运营管理员</small></span>
+      </div>
     </div>
   </header>
 
-  <section class="process-bar" aria-label="巡视流程">
-    <div class="process-line"><span id="processFill"></span></div>
-    <button class="process-step active" data-step="0">
-      <i>1</i><span><b>巡视计划</b><small>管理端创建并下发</small></span>
-    </button>
-    <button class="process-step" data-step="1">
-      <i>2</i><span><b>工单派发</b><small>指派台区作业人员</small></span>
-    </button>
-    <button class="process-step" data-step="2">
-      <i>3</i><span><b>现场巡视</b><small>扫描、采集、建档</small></span>
-    </button>
-    <button class="process-step" data-step="3">
-      <i>4</i><span><b>服务端同步</b><small>前置服务至采集服务器</small></span>
-    </button>
-    <button class="process-step" data-step="4">
-      <i>5</i><span><b>计划完成</b><small>工单归档与统计</small></span>
-    </button>
+  <div class="context-bar">
+    <div class="context-breadcrumb" id="contextBreadcrumb" aria-label="当前位置"></div>
+    <div class="context-meta">
+      <span><i></i> 演示数据实时刷新</span>
+      <span id="contextUpdatedAt">更新于 --:--:--</span>
+    </div>
+  </div>
+
+  <section class="overview-view" id="overviewView" aria-label="郑州市营销现场作业总览">
+    <div class="platform-toast" id="platformToast" role="status" aria-live="polite"></div>
+    <div class="overview-layout">
+      <aside class="overview-side overview-left">
+        <div class="side-heading">
+          <div>
+            <span class="section-kicker">WORK ORDER</span>
+            <h2>工单管理</h2>
+          </div>
+          <span class="scope-pill" id="overviewScope">郑州市 · 全域</span>
+        </div>
+        <div class="phase-stats" id="phaseStats"></div>
+      </aside>
+
+      <section class="map-panel" aria-label="郑州市作业地图">
+        <div class="map-toolbar">
+          <div class="map-heading">
+            <span class="map-status-dot"></span>
+            <div>
+              <span id="mapEyebrow">郑州市作业地图</span>
+              <h2 id="mapTitle">全域作业分布</h2>
+            </div>
+          </div>
+          <div class="map-tools">
+            <button class="map-back-btn hidden" id="backToCityBtn" type="button">返回全市</button>
+            <div class="mode-switch" role="group" aria-label="地图显示模式">
+              <button type="button" class="active" data-map-mode="map">地图模式</button>
+              <button type="button" data-map-mode="list">列表模式</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-body">
+          <div class="map-viewport" id="mapViewport">
+            <div class="map-canvas" id="mapCanvas"></div>
+            <div class="map-summary" id="mapSummary"></div>
+            <div class="map-legend" id="mapLegend"></div>
+            <div class="map-hint" id="mapHint"></div>
+          </div>
+          <div class="map-list hidden" id="mapList"></div>
+          <div class="workarea-strip hidden" id="workareaStrip"></div>
+        </div>
+      </section>
+
+      <aside class="overview-side overview-right">
+        <div class="side-heading right-heading">
+          <div>
+            <span class="section-kicker">IN TRANSIT</span>
+            <h2>在途工单</h2>
+          </div>
+          <button class="refresh-btn" id="refreshOverviewBtn" type="button" title="刷新统计数据">刷新</button>
+        </div>
+
+        <div class="transit-metrics" id="transitMetrics"></div>
+
+        <div class="trend-card">
+          <div class="trend-title"><b>实时工单变化</b><span>近 7 小时</span></div>
+          <div class="trend-legend" id="trendLegend"></div>
+          <div class="trend-chart" id="trendChart"></div>
+        </div>
+
+        <section class="anomaly-section">
+          <div class="anomaly-head">
+            <div>
+              <span class="section-kicker">ALERT</span>
+              <h3>异常提示</h3>
+            </div>
+            <span id="anomalyTotal">-- 条</span>
+          </div>
+          <div class="anomaly-grid" id="anomalyGrid"></div>
+        </section>
+      </aside>
+    </div>
   </section>
 
-  <main class="workspace">
-    <aside class="left-panel panel">
-      <div class="panel-heading">
-        <div>
-          <span class="eyebrow">当前任务</span>
-          <h2 id="planTitle">2026 年冬季计量装置巡视计划</h2>
-        </div>
-        <span class="status-chip" id="planStatus">待下发</span>
-      </div>
-
-      <div class="plan-meta">
-        <div><span>计划编号</span><b>XJ-20261218-006</b></div>
-        <div><span>计划类型</span><b>计量箱建档巡视</b></div>
-        <div><span>台区</span><b>四季青紫竹台区</b></div>
-        <div><span>台区编号</span><b>N9728273232</b></div>
-        <div><span>截止时间</span><b>2026-12-20 18:00</b></div>
-        <div><span>负责人</span><b>张东方 · 台区经理</b></div>
-      </div>
-
-      <div class="stat-grid">
-        <div><strong id="deviceTotal">12</strong><span>应巡视设备</span></div>
-        <div><strong id="deviceDone">0</strong><span>已完成</span></div>
-        <div><strong id="deviceRisk">0</strong><span>发现隐患</span></div>
-      </div>
-
-      <div class="section-title">
-        <span>执行链路</span><small>实时状态</small>
-      </div>
-      <ol class="chain-list">
-        <li class="active" id="chainManage">
-          <i></i><div><b>营销巡视管理端</b><span>计划编制 / 工单派发</span></div><em>待命</em>
-        </li>
-        <li id="chainFront">
-          <i></i><div><b>现场移动作业端</b><span>离线缓存 / 数据采集</span></div><em>未接收</em>
-        </li>
-        <li id="chainApi">
-          <i></i><div><b>巡视前置服务</b><span>patrol-charging-piles</span></div><em>待接收</em>
-        </li>
-        <li id="chainCollect">
-          <i></i><div><b>用电信息采集服务器</b><span>档案、拓扑、采集关系</span></div><em>待同步</em>
-        </li>
-      </ol>
-
-      <div class="offline-box">
-        <div class="offline-icon">⇅</div>
-        <div><b>离线作业保护</b><span>无网络时进入待上传队列，恢复后自动重传</span></div>
-        <label class="switch" title="模拟网络异常">
-          <input type="checkbox" id="offlineToggle"><span></span>
-        </label>
-      </div>
-    </aside>
-
-    <section class="stage panel">
-      <div class="stage-toolbar">
-        <div class="stage-title">
-          <span class="live-dot"></span>
-          <div><small id="stageKicker">管理端 · 计划编制</small><h1 id="stageTitle">创建并下发巡视计划</h1></div>
-        </div>
-        <div class="toolbar-actions">
-          <button class="tool-btn demo-btn" id="demoBtn" type="button"><span aria-hidden="true">▶</span> 一键演示</button>
-          <button class="primary-btn" id="mainActionBtn">下发计划</button>
-        </div>
-      </div>
-
-      <div class="scene-wrap" id="sceneWrap">
-        <div class="scene-hud">
-          <span class="hud-pill">台区数字孪生</span>
-          <span class="hud-pill ghost" id="weatherPill">−3°C · 晴 · 信号良好</span>
-        </div>
-
-        <div class="scene-legend">
-          <span><i class="legend-dot normal"></i>正常</span>
-          <span><i class="legend-dot collect"></i>正在采集</span>
-          <span><i class="legend-dot warn"></i>隐患</span>
-          <span><i class="legend-dot sync"></i>数据链路</span>
-        </div>
-
-        <div id="twinScene" role="img" aria-label="台区计量箱 Three.js 数字孪生巡视场景">
-          <div id="sceneCanvasHost"></div>
-
-          <div id="fieldStatus" class="scene-overlay hidden">
-            <div class="status-card">
-              <i>✓</i><span><small>人员到岗</small><b>李明远 · 已到达台区</b></span>
-            </div>
-            <div class="status-card">
-              <i>⌖</i><span><small>定位精度</small><b>±2.4 m · 15:42:18 签到</b></span>
-            </div>
-            <div class="status-card">
-              <i>⌁</i><span><small>现场条件</small><b>−3°C · 信号 −76dBm</b></span>
-            </div>
-          </div>
-
-          <div id="serviceChain" class="scene-overlay service-chain dimmed">
-            <b>提交同步（示意）</b>
-            <div>
-              <span>移动端</span><i>→</i><span>前置服务</span><i>→</i><span>采集系统</span>
-            </div>
-            <small>仅在提交阶段显示数据流动</small>
-          </div>
-
-          <div id="scanBeam" class="scene-overlay scan-beam hidden">
-            <div class="scan-frame"><span></span></div>
-            <b>扫描计量箱条码</b>
-          </div>
-
-          <div id="deviceCallout" class="scene-overlay device-callout hidden">
-            <i>✓</i>
-            <span><b id="calloutTitle">箱体外观</b><small id="calloutDesc">箱门、锁具、封印检查</small></span>
-          </div>
-
-          <div id="metricCards" class="scene-overlay metric-card hidden">
-            <small>当前设备实时数据</small>
-            <strong id="metricPrimary">箱门已打开</strong>
-            <span id="metricSecondary">准备逐台巡视箱内设备</span>
-          </div>
-        </div>
-
-        <div class="toast" id="toast" role="status"></div>
-      </div>
-
-      <div class="event-strip">
-        <div class="event-head"><span>业务事件流</span><small id="eventCount">0 条</small></div>
-        <div class="event-list" id="eventList">
-          <div class="event-item"><time>--:--:--</time><span class="event-dot"></span><p>数字孪生场景初始化完成，等待管理端创建巡视计划。</p></div>
-        </div>
-      </div>
+  <section class="workbench-view hidden" id="workbenchView" aria-label="台区巡视工作台">
+    <section class="process-bar" aria-label="巡视流程">
+      <div class="process-line"><span id="processFill"></span></div>
+      <button class="process-step active" data-step="0">
+        <i>1</i><span><b>巡视计划</b><small>管理端创建并下发</small></span>
+      </button>
+      <button class="process-step" data-step="1">
+        <i>2</i><span><b>工单派发</b><small>指派台区作业人员</small></span>
+      </button>
+      <button class="process-step" data-step="2">
+        <i>3</i><span><b>现场巡视</b><small>扫描、采集、建档</small></span>
+      </button>
+      <button class="process-step" data-step="3">
+        <i>4</i><span><b>服务端同步</b><small>前置服务至采集服务器</small></span>
+      </button>
+      <button class="process-step" data-step="4">
+        <i>5</i><span><b>计划完成</b><small>工单归档与统计</small></span>
+      </button>
     </section>
 
-    <aside class="right-panel panel">
-      <div class="panel-heading compact">
-        <div><span class="eyebrow" id="actionEyebrow">管理端操作</span><h2 id="actionTitle">巡视计划参数</h2></div>
-        <span class="step-tag" id="stepTag">STEP 1 / 5</span>
-      </div>
+    <main class="workspace">
+      <aside class="left-panel panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">当前任务</span>
+            <h2 id="planTitle">2026 年冬季计量装置巡视计划</h2>
+          </div>
+          <span class="status-chip" id="planStatus">待下发</span>
+        </div>
 
-      <div id="actionContent"></div>
-    </aside>
-  </main>
+        <div class="plan-meta">
+          <div><span>计划编号</span><b id="planNo">XJ-20261218-013</b></div>
+          <div><span>计划类型</span><b>计量箱建档巡视</b></div>
+          <div><span>台区</span><b id="planWorkArea">建设路中心台区</b></div>
+          <div><span>台区编号</span><b id="planTgNo">N4101020011</b></div>
+          <div><span>截止时间</span><b>2026-12-20 18:00</b></div>
+          <div><span>负责人</span><b id="planManager">李明远 · 台区经理</b></div>
+        </div>
 
-  <footer class="footer">
-    <span>参考数字孪生例程库视觉效果 · 融合计量箱建档与现场巡视业务</span>
-    <span>演示数据均为模拟数据，不连接真实生产系统</span>
-  </footer>
+        <div class="stat-grid">
+          <div><strong id="deviceTotal">12</strong><span>应巡视设备</span></div>
+          <div><strong id="deviceDone">0</strong><span>已完成</span></div>
+          <div><strong id="deviceRisk">0</strong><span>发现隐患</span></div>
+        </div>
+
+        <div class="section-title">
+          <span>执行链路</span><small>实时状态</small>
+        </div>
+        <ol class="chain-list">
+          <li class="active" id="chainManage">
+            <i></i><div><b>营销巡视管理端</b><span>计划编制 / 工单派发</span></div><em>待命</em>
+          </li>
+          <li id="chainFront">
+            <i></i><div><b>现场移动作业端</b><span>离线缓存 / 数据采集</span></div><em>未接收</em>
+          </li>
+          <li id="chainApi">
+            <i></i><div><b>巡视前置服务</b><span>patrol-charging-piles</span></div><em>待接收</em>
+          </li>
+          <li id="chainCollect">
+            <i></i><div><b>用电信息采集服务器</b><span>档案、拓扑、采集关系</span></div><em>待同步</em>
+          </li>
+        </ol>
+
+        <div class="offline-box">
+          <div class="offline-icon">⇅</div>
+          <div><b>离线作业保护</b><span>无网络时进入待上传队列，恢复后自动重传</span></div>
+          <label class="switch" title="模拟网络异常">
+            <input type="checkbox" id="offlineToggle"><span></span>
+          </label>
+        </div>
+      </aside>
+
+      <section class="stage panel">
+        <div class="stage-toolbar">
+          <div class="stage-title">
+            <span class="live-dot"></span>
+            <div><small id="stageKicker">管理端 · 计划编制</small><h1 id="stageTitle">创建并下发巡视计划</h1></div>
+          </div>
+          <div class="toolbar-actions">
+            <button class="tool-btn demo-btn" id="demoBtn" type="button"><span aria-hidden="true">▶</span> 一键演示</button>
+            <button class="primary-btn" id="mainActionBtn">下发计划</button>
+          </div>
+        </div>
+
+        <div class="scene-wrap" id="sceneWrap">
+          <div class="scene-hud">
+            <span class="hud-pill">台区数字孪生</span>
+            <span class="hud-pill ghost" id="weatherPill">−3°C · 晴 · 信号良好</span>
+          </div>
+
+          <div class="scene-legend">
+            <span><i class="legend-dot normal"></i>正常</span>
+            <span><i class="legend-dot collect"></i>正在采集</span>
+            <span><i class="legend-dot warn"></i>隐患</span>
+            <span><i class="legend-dot sync"></i>数据链路</span>
+          </div>
+
+          <div id="twinScene" role="img" aria-label="台区计量箱 Three.js 数字孪生巡视场景">
+            <div id="sceneCanvasHost"></div>
+
+            <div id="fieldStatus" class="scene-overlay hidden">
+              <div class="status-card">
+                <i>✓</i><span><small>人员到岗</small><b id="fieldWorker">李明远 · 已到达台区</b></span>
+              </div>
+              <div class="status-card">
+                <i>⌖</i><span><small>定位精度</small><b>±2.4 m · 15:42:18 签到</b></span>
+              </div>
+              <div class="status-card">
+                <i>⌁</i><span><small>现场条件</small><b>−3°C · 信号 −76dBm</b></span>
+              </div>
+            </div>
+
+            <div id="serviceChain" class="scene-overlay service-chain dimmed">
+              <b>提交同步（示意）</b>
+              <div>
+                <span>移动端</span><i>→</i><span>前置服务</span><i>→</i><span>采集系统</span>
+              </div>
+              <small>仅在提交阶段显示数据流动</small>
+            </div>
+
+            <div id="scanBeam" class="scene-overlay scan-beam hidden">
+              <div class="scan-frame"><span></span></div>
+              <b>扫描计量箱条码</b>
+            </div>
+
+            <div id="deviceCallout" class="scene-overlay device-callout hidden">
+              <i>✓</i>
+              <span><b id="calloutTitle">箱体外观</b><small id="calloutDesc">箱门、锁具、封印检查</small></span>
+            </div>
+
+            <div id="metricCards" class="scene-overlay metric-card hidden">
+              <small>当前设备实时数据</small>
+              <strong id="metricPrimary">箱门已打开</strong>
+              <span id="metricSecondary">准备逐台巡视箱内设备</span>
+            </div>
+          </div>
+
+          <div class="toast" id="toast" role="status"></div>
+        </div>
+
+        <div class="event-strip">
+          <div class="event-head"><span>业务事件流</span><small id="eventCount">0 条</small></div>
+          <div class="event-list" id="eventList">
+            <div class="event-item"><time>--:--:--</time><span class="event-dot"></span><p>数字孪生场景初始化完成，等待管理端创建巡视计划。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-panel panel">
+        <div class="panel-heading compact">
+          <div><span class="eyebrow" id="actionEyebrow">管理端操作</span><h2 id="actionTitle">巡视计划参数</h2></div>
+          <span class="step-tag" id="stepTag">STEP 1 / 5</span>
+        </div>
+
+        <div id="actionContent"></div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>营销现场作业平台 · 融合郑州地图下钻、台区数字孪生与计量箱建档巡视业务</span>
+      <span>演示数据均为模拟数据，不连接真实生产系统</span>
+    </footer>
+  </section>
 </div>
 
 <div id="inspector" hidden>
