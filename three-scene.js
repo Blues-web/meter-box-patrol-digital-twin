@@ -25,7 +25,7 @@ OfflineRuntime.startStandalone(async () => {
   controls.dampingFactor = 0.06;
   controls.target.set(0, 1.45, 0);
   controls.minDistance = 6.5;
-  controls.maxDistance = 20;
+  controls.maxDistance = 24;
   controls.minPolarAngle = Math.PI * 0.24;
   controls.maxPolarAngle = Math.PI * 0.48;
   controls.minAzimuthAngle = -Math.PI * 0.24;
@@ -354,7 +354,7 @@ OfflineRuntime.startStandalone(async () => {
   let doorOpen = false;
   let workerTargetX = -2.55;
   let cameraGoal = null;
-  let environmentOrbitStart = 0;
+  let environmentOrbit = null;
   const cabinetCameraPose = {
     position: new THREE.Vector3(6.8, 4.6, 9.4),
     target: new THREE.Vector3(0, 1.45, 0)
@@ -370,7 +370,8 @@ OfflineRuntime.startStandalone(async () => {
       position: pose.position.clone(),
       target: pose.target.clone()
     };
-    environmentOrbitStart = 0;
+    environmentOrbit = null;
+    controls.enabled = true;
   }
 
   function rememberMaterials(root) {
@@ -404,7 +405,12 @@ OfflineRuntime.startStandalone(async () => {
   function highlight(id) {
     activeId = id && deviceGroups[id] ? id : null;
     moveCameraTo(activeId === 'environment' ? environmentCameraPose : cabinetCameraPose);
-    environmentOrbitStart = activeId === 'environment' ? performance.now() + 1400 : 0;
+    if (activeId === 'environment') {
+      environmentOrbit = {
+        readyAt: performance.now() + 1400,
+        running: false
+      };
+    }
     resetMaterials();
 
     if (activeHelper) {
@@ -472,7 +478,8 @@ OfflineRuntime.startStandalone(async () => {
   let animationId = 0;
   function animate() {
     animationId = requestAnimationFrame(animate);
-    const t = (performance.now() - startTime) / 1000;
+    const nowMs = performance.now();
+    const t = (nowMs - startTime) / 1000;
 
     const leftTarget = doorOpen ? -2.28 : 0;
     const rightTarget = doorOpen ? 2.28 : 0;
@@ -495,28 +502,27 @@ OfflineRuntime.startStandalone(async () => {
       });
     }
 
-    const environmentOrbitDue = activeId === 'environment'
-      && environmentOrbitStart
-      && performance.now() >= environmentOrbitStart;
-
-    if (environmentOrbitDue) {
-      cameraGoal = null;
-      const elapsed = performance.now() - environmentOrbitStart;
+    if (environmentOrbit?.running) {
+      const elapsed = nowMs - environmentOrbit.startedAt;
       const orbitDuration = 6500;
       const orbitT = Math.min(elapsed / orbitDuration, 1);
-      const target = environmentCameraPose.target;
-      const offset = camera.position.clone().sub(target);
-      const radius = Math.max(8, Math.sqrt(offset.x * offset.x + offset.z * offset.z));
-      const baseAngle = Math.atan2(offset.z, offset.x);
-      const angle = baseAngle + orbitT * Math.PI * 2;
-      camera.position.x = target.x + Math.cos(angle) * radius;
-      camera.position.z = target.z + Math.sin(angle) * radius;
-      camera.position.y += (environmentCameraPose.position.y - camera.position.y) * 0.03;
-      controls.target.copy(target);
+      const eased = orbitT < 0.5
+        ? 4 * orbitT * orbitT * orbitT
+        : 1 - Math.pow(-2 * orbitT + 2, 3) / 2;
+      const angle = environmentOrbit.baseAngle + eased * Math.PI * 2;
+      const target = controls.target;
+      camera.position.set(
+        target.x + Math.cos(angle) * environmentOrbit.radius,
+        target.y + environmentOrbit.height,
+        target.z + Math.sin(angle) * environmentOrbit.radius
+      );
+      camera.lookAt(target);
       if (orbitT >= 1) {
         camera.position.copy(environmentCameraPose.position);
         controls.target.copy(environmentCameraPose.target);
-        environmentOrbitStart = 0;
+        camera.lookAt(controls.target);
+        environmentOrbit = null;
+        controls.enabled = true;
       }
     } else if (cameraGoal) {
       camera.position.lerp(cameraGoal.position, 0.045);
@@ -531,7 +537,23 @@ OfflineRuntime.startStandalone(async () => {
       }
     }
 
-    controls.update();
+    if (
+      activeId === 'environment'
+      && environmentOrbit
+      && !environmentOrbit.running
+      && !cameraGoal
+      && nowMs >= environmentOrbit.readyAt
+    ) {
+      const offset = camera.position.clone().sub(controls.target);
+      environmentOrbit.running = true;
+      environmentOrbit.startedAt = nowMs;
+      environmentOrbit.baseAngle = Math.atan2(offset.z, offset.x);
+      environmentOrbit.radius = Math.max(0.001, Math.hypot(offset.x, offset.z));
+      environmentOrbit.height = offset.y;
+      controls.enabled = false;
+    }
+
+    if (!environmentOrbit?.running) controls.update();
     renderer.render(scene, camera);
   }
   animate();
